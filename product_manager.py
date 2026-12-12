@@ -26,3 +26,13 @@ class ProductManager:
         ukupno = sum(proizvod["cena"] for proizvod in self.proizvodi)
         print(f"Ukupna vrednost svih proizvoda: {ukupno:.2f} din.")
         return ukupno
+    
+    # metoda za uklanjanje proizvoda prema imenu
+    def ukloni_proizvod(self, naziv):
+        for proizvod in self.proizvodi:
+            if proizvod["naziv"].lower() == naziv.lower():
+                self.proizvodi.remove(proizvod)
+                print(f"Proizvod '{naziv}' je uklonjen.")
+                return
+
+        print(f"Proizvod '{naziv}' nije pronadjen.")
